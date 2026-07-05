@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Таблица заказов</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #8e44ad; padding: 40px 20px; margin: 0; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: white; text-align: center; margin-bottom: 40px; }
+        table { width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        th { background: #8e44ad; color: white; padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid #ecf0f1; color: #2c3e50; }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Таблица заказов</h1>
+        <table><thead><tr><th>Номер</th><th>Клиент</th><th>Товаров</th><th>Сумма</th><th>Статус</th></tr></thead><tbody id="ordersTable"></tbody></table>
+    </div>
+    <script>
+        const orders = [
+            { number: 'A-1001', client: 'Иван', items: [{price: 1000, count: 2}, {price: 3000, count: 1}], status: 'Доставлен' },
+            { number: 'A-1002', client: 'Анна', items: [{price: 15000, count: 1}], status: 'В обработке' },
+            { number: 'A-1003', client: 'Олег', items: [{price: 500, count: 3}, {price: 2000, count: 2}], status: 'Доставлен' }
+        ];
+
+        let html = '';
+        for (let i = 0; i < orders.length; i++) {
+            const order = orders[i];
+            let totalCount = 0;
+            let totalSum = 0;
+
+            for (let j = 0; j < order.items.length; j++) {
+                totalCount += order.items[j].count;
+                totalSum += order.items[j].price * order.items[j].count;
+            }
+
+            html += `<tr><td>${order.number}</td><td>${order.client}</td><td>${totalCount}</td><td>${totalSum} ₽</td><td>${order.status}</td></tr>`;
+        }
+
+        document.getElementById('ordersTable').innerHTML = html;
+    </script>
+</body>
+</html>

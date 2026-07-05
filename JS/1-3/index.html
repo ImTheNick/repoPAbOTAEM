@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка возраста</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #5f9ea0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #5f9ea0;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #5f9ea0;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #5f9ea0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .result.empty {
+            color: #999;
+            font-style: italic;
+        }
+
+        .result.denied {
+            color: #e74c3c;
+        }
+
+        .result.allowed {
+            color: #27ae60;
+        }
+
+        .result.privilege {
+            color: #3498db;
+        }
+
+        .result.error {
+            color: #e67e22;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Проверка возраста</h1>
+
+        <div class="input-group">
+            <label for="ageInput">Введите ваш возраст:</label>
+            <input type="text" id="ageInput" placeholder="Например: 25">
+        </div>
+
+        <button onclick="checkAge()">Проверить</button>
+
+        <div class="result empty" id="resultBlock">
+            Результат появится здесь
+        </div>
+    </div>
+
+    <script>
+        function checkAge() {
+            // Считываем значение из input
+            const ageInput = document.getElementById('ageInput');
+            const resultBlock = document.getElementById('resultBlock');
+
+            // Приводим к числу
+            const age = Number(ageInput.value);
+
+            // Проверяем, что значение не пустое
+            if (ageInput.value.trim() === '') {
+                resultBlock.textContent = 'Введите возраст';
+                resultBlock.className = 'result error';
+                return;
+            }
+
+            // Проверяем корректность введённого числа
+            if (isNaN(age)) {
+                resultBlock.textContent = 'Введите корректное число';
+                resultBlock.className = 'result error';
+                return;
+            }
+
+            // Проверяем, что возраст не отрицательный
+            if (age < 0) {
+                resultBlock.textContent = 'Возраст не может быть отрицательным';
+                resultBlock.className = 'result error';
+                return;
+            }
+
+            // Логика проверки возраста
+            if (age < 18) {
+                resultBlock.textContent = 'Доступ запрещён';
+                resultBlock.className = 'result denied';
+            } else if (age >= 18 && age <= 59) {
+                resultBlock.textContent = 'Доступ разрешён';
+                resultBlock.className = 'result allowed';
+            } else {
+                resultBlock.textContent = 'Льготная категория';
+                resultBlock.className = 'result privilege';
+            }
+        }
+
+        // Добавляем возможность нажатия Enter
+        document.getElementById('ageInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                checkAge();
+            }
+        });
+    </script>
+</body>
+</html>

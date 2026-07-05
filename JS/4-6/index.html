@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Объект заказа</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #2980b9;
+            min-height: 100vh;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+
+        .order-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .order-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .order-number {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2980b9;
+            margin-bottom: 10px;
+        }
+
+        .order-date {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .client-info {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #ecf0f1;
+            border-radius: 12px;
+        }
+
+        .client-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th {
+            background: #2980b9;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            color: #2c3e50;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 24px;
+            font-weight: 600;
+            color: #27ae60;
+            padding: 20px;
+            background: #ecf0f1;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Заказ</h1>
+        <div class="order-container" id="orderContainer"></div>
+    </div>
+
+    <script>
+        // Объект заказа
+        const order = {
+            number: 'A-1001',
+            date: '2026-05-31',
+            client: {
+                name: 'Иван Петров',
+                email: 'ivan@example.com'
+            },
+            items: [
+                { title: 'Мышь', price: 1000, count: 2 },
+                { title: 'Клавиатура', price: 3000, count: 1 }
+            ]
+        };
+
+        // Функция подсчёта итоговой суммы
+        function calculateTotal(items) {
+            let total = 0;
+            for (let i = 0; i < items.length; i++) {
+                total += items[i].price * items[i].count;
+            }
+            return total;
+        }
+
+        // Формирование таблицы товаров
+        let tableHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        for (let i = 0; i < order.items.length; i++) {
+            const item = order.items[i];
+            const itemTotal = item.price * item.count;
+
+            tableHTML += `
+                <tr>
+                    <td>${item.title}</td>
+                    <td>${item.price} ₽</td>
+                    <td>${item.count}</td>
+                    <td>${itemTotal} ₽</td>
+                </tr>
+            `;
+        }
+
+        tableHTML += `
+                </tbody>
+            </table>
+        `;
+
+        // Отрисовка заказа
+        const container = document.getElementById('orderContainer');
+
+        container.innerHTML = `
+            <div class="order-header">
+                <div class="order-number">Заказ № ${order.number}</div>
+                <div class="order-date">Дата: ${order.date}</div>
+            </div>
+
+            <div class="client-info">
+                <h3>Информация о клиенте</h3>
+                <div><strong>Имя:</strong> ${order.client.name}</div>
+                <div><strong>Email:</strong> ${order.client.email}</div>
+            </div>
+
+            ${tableHTML}
+
+            <div class="total">
+                Итоговая сумма: ${calculateTotal(order.items)} ₽
+            </div>
+        `;
+    </script>
+</body>
+</html>

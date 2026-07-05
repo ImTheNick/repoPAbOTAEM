@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск пользователя</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #c0392b;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #c0392b;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #c0392b;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #c0392b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .result.empty {
+            color: #999;
+            font-style: italic;
+        }
+
+        .result.success {
+            color: #27ae60;
+        }
+
+        .result.error {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Поиск пользователя</h1>
+
+        <div class="input-group">
+            <label for="idInput">Введите ID пользователя:</label>
+            <input type="text" id="idInput" placeholder="Например: 2">
+        </div>
+
+        <button onclick="findUser()">Найти</button>
+
+        <div class="result empty" id="resultBlock">
+            Результат появится здесь
+        </div>
+    </div>
+
+    <script>
+        // Массив пользователей
+        const users = [
+            { id: 1, name: 'Анна' },
+            { id: 2, name: 'Иван' },
+            { id: 3, name: 'Олег' }
+        ];
+
+        // Функция поиска пользователя
+        function findUser() {
+            const idInput = document.getElementById('idInput');
+            const resultBlock = document.getElementById('resultBlock');
+
+            // Приводим к числу
+            const searchId = Number(idInput.value);
+
+            // Проверяем корректность
+            if (isNaN(searchId) || idInput.value.trim() === '') {
+                resultBlock.textContent = 'Ошибка: введите корректный ID';
+                resultBlock.className = 'result error';
+                return;
+            }
+
+            // Ищем пользователя по id используя find
+            const foundUser = users.find(function(user) {
+                return user.id === searchId;
+            });
+
+            // Выводим результат
+            if (foundUser) {
+                resultBlock.textContent = `Найден пользователь: ${foundUser.name}`;
+                resultBlock.className = 'result success';
+            } else {
+                resultBlock.textContent = 'Пользователь не найден';
+                resultBlock.className = 'result error';
+            }
+        }
+
+        // Enter для поиска
+        document.getElementById('idInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                findUser();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2c3e50;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .result.empty {
+            color: #999;
+            font-style: italic;
+        }
+
+        .result.success {
+            color: #27ae60;
+        }
+
+        .result.error {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор</h1>
+
+        <div class="input-group">
+            <label for="num1Input">Первое число:</label>
+            <input type="text" id="num1Input" placeholder="Введите первое число">
+        </div>
+
+        <div class="input-group">
+            <label for="num2Input">Второе число:</label>
+            <input type="text" id="num2Input" placeholder="Введите второе число">
+        </div>
+
+        <div class="input-group">
+            <label for="operationSelect">Операция:</label>
+            <select id="operationSelect">
+                <option value="add">Сложение (+)</option>
+                <option value="subtract">Вычитание (-)</option>
+                <option value="multiply">Умножение (×)</option>
+                <option value="divide">Деление (÷)</option>
+            </select>
+        </div>
+
+        <button onclick="calculate()">Вычислить</button>
+
+        <div class="result empty" id="resultBlock">
+            Результат появится здесь
+        </div>
+    </div>
+
+    <script>
+        // Функция сложения
+        function add(a, b) {
+            return a + b;
+        }
+
+        // Функция вычитания
+        function subtract(a, b) {
+            return a - b;
+        }
+
+        // Функция умножения
+        function multiply(a, b) {
+            return a * b;
+        }
+
+        // Функция деления
+        function divide(a, b) {
+            // Проверка деления на ноль
+            if (b === 0) {
+                return null;
+            }
+            return a / b;
+        }
+
+        // Общая функция выбора операции
+        function calculate() {
+            // Получаем элементы
+            const num1Input = document.getElementById('num1Input');
+            const num2Input = document.getElementById('num2Input');
+            const operationSelect = document.getElementById('operationSelect');
+            const resultBlock = document.getElementById('resultBlock');
+
+            // Приводим к числам
+            const num1 = Number(num1Input.value);
+            const num2 = Number(num2Input.value);
+
+            // Проверяем корректность
+            if (isNaN(num1) || isNaN(num2) || num1Input.value.trim() === '' || num2Input.value.trim() === '') {
+                resultBlock.textContent = 'Ошибка: введите корректные числа';
+                resultBlock.className = 'result error';
+                return;
+            }
+
+            // Получаем выбранную операцию
+            const operation = operationSelect.value;
+            let result;
+
+            // Выбираем нужную функцию
+            if (operation === 'add') {
+                result = add(num1, num2);
+            } else if (operation === 'subtract') {
+                result = subtract(num1, num2);
+            } else if (operation === 'multiply') {
+                result = multiply(num1, num2);
+            } else if (operation === 'divide') {
+                result = divide(num1, num2);
+
+                // Проверка деления на ноль
+                if (result === null) {
+                    resultBlock.textContent = 'Ошибка: деление на ноль невозможно';
+                    resultBlock.className = 'result error';
+                    return;
+                }
+            }
+
+            // Выводим результат
+            resultBlock.textContent = `Результат: ${result}`;
+            resultBlock.className = 'result success';
+        }
+    </script>
+</body>
+</html>

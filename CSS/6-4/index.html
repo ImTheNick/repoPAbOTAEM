@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box-sizing сравнение</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Сравнение content-box и border-box</h1>
+
+    <div class="comparison">
+        <div class="demo-box content-box-demo">
+            <h3>box-sizing: content-box</h3>
+            <p>width: 300px</p>
+            <p>padding: 20px</p>
+            <p>border: 5px</p>
+            <p class="result">Итоговая ширина: 350px</p>
+            <p class="formula">(300 + 20×2 + 5×2)</p>
+        </div>
+
+        <div class="demo-box border-box-demo">
+            <h3>box-sizing: border-box</h3>
+            <p>width: 300px</p>
+            <p>padding: 20px</p>
+            <p>border: 5px</p>
+            <p class="result">Итоговая ширина: 300px</p>
+            <p class="formula">(всё включено)</p>
+        </div>
+    </div>
+</body>
+</html>

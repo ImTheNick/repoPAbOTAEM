@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #8e44ad;
+            min-height: 100vh;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+
+        .cart-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-item {
+            padding: 20px;
+            margin: 15px 0;
+            background: #ecf0f1;
+            border-radius: 8px;
+        }
+
+        .item-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #8e44ad;
+            margin-bottom: 10px;
+        }
+
+        .item-details {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .summary {
+            margin-top: 30px;
+            padding: 25px;
+            background: #9b59b6;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .summary-row.total {
+            font-size: 24px;
+            font-weight: 600;
+            padding-top: 15px;
+            border-top: 2px solid white;
+            margin-top: 15px;
+        }
+
+        .expensive-item {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f39c12;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Корзина покупок</h1>
+
+        <div class="cart-container">
+            <div id="cartItems"></div>
+
+            <div class="summary" id="summary"></div>
+
+            <div class="expensive-item" id="expensiveItem"></div>
+        </div>
+    </div>
+
+    <script>
+        // Массив товаров в корзине
+        const cart = [
+            { title: 'Мышь', price: 1000, count: 2 },
+            { title: 'Клавиатура', price: 3000, count: 1 },
+            { title: 'Монитор', price: 15000, count: 1 }
+        ];
+
+        // Функция вывода товаров корзины
+        function renderCartItems() {
+            const container = document.getElementById('cartItems');
+            container.innerHTML = '';
+
+            for (let i = 0; i < cart.length; i++) {
+                const item = cart[i];
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+
+                const name = document.createElement('div');
+                name.className = 'item-name';
+                name.textContent = item.title;
+
+                const details = document.createElement('div');
+                details.className = 'item-details';
+                details.textContent = `Цена: ${item.price} ₽ × ${item.count} шт = ${item.price * item.count} ₽`;
+
+                itemDiv.appendChild(name);
+                itemDiv.appendChild(details);
+                container.appendChild(itemDiv);
+            }
+        }
+
+        // Функция подсчёта общей суммы
+        function calculateTotal() {
+            let total = 0;
+            for (let i = 0; i < cart.length; i++) {
+                total += cart[i].price * cart[i].count;
+            }
+            return total;
+        }
+
+        // Функция подсчёта общего количества товаров
+        function calculateTotalCount() {
+            let totalCount = 0;
+            for (let i = 0; i < cart.length; i++) {
+                totalCount += cart[i].count;
+            }
+            return totalCount;
+        }
+
+        // Функция поиска самого дорогого товара
+        function findMostExpensive() {
+            let mostExpensive = cart[0];
+            for (let i = 1; i < cart.length; i++) {
+                if (cart[i].price > mostExpensive.price) {
+                    mostExpensive = cart[i];
+                }
+            }
+            return mostExpensive;
+        }
+
+        // Отрисовка итогов
+        function renderSummary() {
+            const summary = document.getElementById('summary');
+            const totalSum = calculateTotal();
+            const totalCount = calculateTotalCount();
+
+            summary.innerHTML = `
+                <div class="summary-row">
+                    <span>Общее количество товаров:</span>
+                    <span>${totalCount} шт</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Итоговая сумма:</span>
+                    <span>${totalSum} ₽</span>
+                </div>
+            `;
+        }
+
+        // Отрисовка самого дорогого товара
+        function renderExpensiveItem() {
+            const expensiveItem = document.getElementById('expensiveItem');
+            const item = findMostExpensive();
+            expensiveItem.textContent = `Самый дорогой товар: ${item.title} (${item.price} ₽)`;
+        }
+
+        // Инициализация
+        renderCartItems();
+        renderSummary();
+        renderExpensiveItem();
+    </script>
+</body>
+</html>

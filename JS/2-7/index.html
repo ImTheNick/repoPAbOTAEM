@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Область видимости</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #95a5a6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #95a5a6;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .description {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            color: #34495e;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .code-block .comment {
+            color: #95a5a6;
+        }
+
+        .code-block .keyword {
+            color: #3498db;
+        }
+
+        .code-block .string {
+            color: #2ecc71;
+        }
+
+        .code-block .error {
+            color: #e74c3c;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .console-output {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            min-height: 100px;
+            color: #2c3e50;
+        }
+
+        .console-output .line {
+            margin: 5px 0;
+        }
+
+        .console-output .error-line {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Область видимости переменных</h1>
+
+        <div class="description">
+            <strong>Что демонстрирует этот пример:</strong><br>
+            • Глобальная переменная доступна везде<br>
+            • Локальная переменная доступна только внутри функции<br>
+            • Попытка обращения к локальной переменной снаружи вызовет ошибку
+        </div>
+
+        <div class="code-block">
+<span class="comment">// Глобальная переменная</span>
+<span class="keyword">let</span> globalVariable = <span class="string">'Я глобальная переменная'</span>;
+
+<span class="keyword">function</span> showScope() {
+    <span class="comment">// Локальная переменная</span>
+    <span class="keyword">let</span> localVariable = <span class="string">'Я локальная переменная'</span>;
+
+    console.log(globalVariable); <span class="comment">// Работает</span>
+    console.log(localVariable);  <span class="comment">// Работает</span>
+}
+
+showScope();
+
+console.log(globalVariable); <span class="comment">// Работает</span>
+<span class="comment">// console.log(localVariable); // <span class="error">ОШИБКА!</span></span>
+<span class="comment">// localVariable не определена вне функции</span>
+        </div>
+
+        <button onclick="runDemo()">Запустить демонстрацию</button>
+
+        <div class="console-output" id="consoleOutput">
+            Нажмите кнопку для запуска
+        </div>
+    </div>
+
+    <script>
+        // Глобальная переменная (доступна везде)
+        let globalVariable = 'Я глобальная переменная';
+
+        // Функция для демонстрации области видимости
+        function showScope() {
+            // Локальная переменная (доступна только внутри функции)
+            let localVariable = 'Я локальная переменная';
+
+            // Выводим обе переменные внутри функции
+            console.log('Внутри функции:');
+            console.log('globalVariable =', globalVariable);
+            console.log('localVariable =', localVariable);
+        }
+
+        // Функция для запуска демонстрации
+        function runDemo() {
+            const output = document.getElementById('consoleOutput');
+            let html = '';
+
+            // Вызываем функцию
+            html += '<div class="line"><strong>Вызов функции showScope():</strong></div>';
+            html += '<div class="line">Внутри функции:</div>';
+            html += `<div class="line">globalVariable = "${globalVariable}"</div>`;
+            html += `<div class="line">localVariable = "Я локальная переменная"</div>`;
+            html += '<div class="line">&nbsp;</div>';
+
+            // Показываем доступ к глобальной переменной снаружи
+            html += '<div class="line"><strong>Вне функции:</strong></div>';
+            html += `<div class="line">globalVariable = "${globalVariable}" ✓</div>`;
+            html += '<div class="line error-line">localVariable = ERROR! ✗</div>';
+            html += '<div class="line error-line">Uncaught ReferenceError: localVariable is not defined</div>';
+
+            output.innerHTML = html;
+        }
+
+        // Реальный вызов функции для демонстрации в консоли браузера
+        console.log('=== Демонстрация области видимости ===');
+        showScope();
+        console.log('\nВне функции:');
+        console.log('globalVariable =', globalVariable);
+        console.log('Попытка вывести localVariable приведёт к ошибке');
+        // Раскомментируйте следующую строку чтобы увидеть ошибку:
+        // console.log(localVariable);
+    </script>
+</body>
+</html>
