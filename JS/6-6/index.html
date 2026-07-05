@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Модальное окно</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #2c3e50; padding: 40px 20px; margin: 0; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); text-align: center; }
+        h1 { color: #2c3e50; margin-bottom: 30px; }
+        button { padding: 15px 30px; font-size: 16px; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #2980b9; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+        .modal-content { background: white; padding: 40px; border-radius: 12px; max-width: 500px; width: 90%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+        .modal-content h2 { color: #2c3e50; margin-bottom: 20px; }
+        .modal-content p { color: #7f8c8d; margin-bottom: 30px; line-height: 1.6; }
+        .modal-content button { background: #e74c3c; }
+        .modal-content button:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Модальное окно</h1>
+        <button id="openModal">Открыть модальное окно</button>
+    </div>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2>Это модальное окно</h2>
+            <p>Модальные окна используются для отображения важной информации или выполнения действий без перехода на другую страницу.</p>
+            <button id="closeModal">Закрыть</button>
+        </div>
+    </div>
+    <script>
+        const openButton = document.querySelector('#openModal');
+        const closeButton = document.querySelector('#closeModal');
+        const modal = document.querySelector('#modal');
+
+        openButton.addEventListener('click', function() {
+            modal.classList.add('active');
+        });
+
+        closeButton.addEventListener('click', function() {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

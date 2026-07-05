@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание элементов списка</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #16a085; padding: 40px 20px; margin: 0; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        ul { list-style: none; padding: 0; margin: 0 0 20px; }
+        li { padding: 15px; background: #ecf0f1; margin-bottom: 10px; border-radius: 8px; color: #2c3e50; font-size: 16px; }
+        button { width: 100%; padding: 15px; font-size: 16px; background: #16a085; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #138d75; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Создание элементов списка</h1>
+        <ul id="list"></ul>
+        <button id="addBtn">Добавить элемент</button>
+    </div>
+    <script>
+        const list = document.querySelector('#list');
+        const button = document.querySelector('#addBtn');
+        let counter = 1;
+
+        button.addEventListener('click', function() {
+            const li = document.createElement('li');
+            li.textContent = `Элемент ${counter}`;
+            list.appendChild(li);
+            counter++;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление элементов</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #8e44ad; padding: 40px 20px; margin: 0; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        ul { list-style: none; padding: 0; margin: 0 0 20px; }
+        li { padding: 15px 20px; background: #ecf0f1; margin-bottom: 10px; border-radius: 8px; color: #2c3e50; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+        li button { padding: 8px 16px; background: #e74c3c; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
+        li button:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Удаление элементов</h1>
+        <ul id="list">
+            <li>Элемент 1 <button class="delete">Удалить</button></li>
+            <li>Элемент 2 <button class="delete">Удалить</button></li>
+            <li>Элемент 3 <button class="delete">Удалить</button></li>
+            <li>Элемент 4 <button class="delete">Удалить</button></li>
+        </ul>
+    </div>
+    <script>
+        const deleteButtons = document.querySelectorAll('.delete');
+
+        deleteButtons.forEach(function(button) {
+            button.addEventListener('click', function() {
+                button.parentElement.remove();
+            });
+        });
+    </script>
+</body>
+</html>

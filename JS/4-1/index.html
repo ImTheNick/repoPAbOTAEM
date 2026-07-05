@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Объект пользователя</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #3498db;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #3498db;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .user-card {
+            padding: 25px;
+            background: #ecf0f1;
+            border-radius: 12px;
+        }
+
+        .user-field {
+            margin: 15px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #bdc3c7;
+        }
+
+        .user-field:last-child {
+            border-bottom: none;
+        }
+
+        .field-label {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .field-value {
+            color: #2c3e50;
+            font-size: 18px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Карточка пользователя</h1>
+        <div class="user-card" id="userCard"></div>
+    </div>
+
+    <script>
+        // Объект пользователя
+        const user = {
+            id: 1,
+            name: 'Алексей',
+            age: 25,
+            email: 'alex@example.com',
+            role: 'student'
+        };
+
+        // Отрисовка карточки пользователя
+        const userCard = document.getElementById('userCard');
+
+        userCard.innerHTML = `
+            <div class="user-field">
+                <div class="field-label">ID</div>
+                <div class="field-value">${user.id}</div>
+            </div>
+            <div class="user-field">
+                <div class="field-label">Имя</div>
+                <div class="field-value">${user.name}</div>
+            </div>
+            <div class="user-field">
+                <div class="field-label">Возраст</div>
+                <div class="field-value">${user.age} лет</div>
+            </div>
+            <div class="user-field">
+                <div class="field-label">Email</div>
+                <div class="field-value">${user.email}</div>
+            </div>
+            <div class="user-field">
+                <div class="field-label">Роль</div>
+                <div class="field-value">${user.role}</div>
+            </div>
+        `;
+    </script>
+</body>
+</html>

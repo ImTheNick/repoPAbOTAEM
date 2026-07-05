@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дашборд</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <h1>Панель управления</h1>
+            <div class="user-info">
+                <span>Никита Магомедов</span>
+                <img src="../фотки/9-4/TupoYa.jpg" alt="Аватар" class="user-avatar">
+            </div>
+        </header>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value">1,234</div>
+                <div class="stat-label">Пользователи</div>
+                <div class="stat-change positive">+12%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value">₽456,789</div>
+                <div class="stat-label">Доход</div>
+                <div class="stat-change positive">+8%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-value">567</div>
+                <div class="stat-label">Заказы</div>
+                <div class="stat-change negative">-3%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value">4.8</div>
+                <div class="stat-label">Рейтинг</div>
+                <div class="stat-change positive">+0.2</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="chart-widget large">
+                <h2>Продажи за месяц</h2>
+                <div class="chart-placeholder">
+                    <p>График продаж</p>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h2>Активность</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-dot"></div>
+                        <div class="activity-content">
+                            <p class="activity-text">Новый заказ #12345</p>
+                            <p class="activity-time">5 минут назад</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-dot"></div>
+                        <div class="activity-content">
+                            <p class="activity-text">Пользователь зарегистрирован</p>
+                            <p class="activity-time">15 минут назад</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-dot"></div>
+                        <div class="activity-content">
+                            <p class="activity-text">Платеж получен</p>
+                            <p class="activity-time">1 час назад</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-dot"></div>
+                        <div class="activity-content">
+                            <p class="activity-text">Новый отзыв</p>
+                            <p class="activity-time">2 часа назад</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h2>Популярные товары</h2>
+                <div class="product-list">
+                    <div class="product-row">
+                        <img src="item1.jpg" alt="Товар 1">
+                        <!-- НУЖНО: добавить изображения item1.jpg - item4.jpg -->
+                        <div class="product-info">
+                            <p class="product-name">Товар 1</p>
+                            <p class="product-sales">234 продажи</p>
+                        </div>
+                        <span class="product-revenue">₽23,400</span>
+                    </div>
+                    <div class="product-row">
+                        <img src="item2.jpg" alt="Товар 2">
+                        <div class="product-info">
+                            <p class="product-name">Товар 2</p>
+                            <p class="product-sales">189 продаж</p>
+                        </div>
+                        <span class="product-revenue">₽18,900</span>
+                    </div>
+                    <div class="product-row">
+                        <img src="item3.jpg" alt="Товар 3">
+                        <div class="product-info">
+                            <p class="product-name">Товар 3</p>
+                            <p class="product-sales">156 продаж</p>
+                        </div>
+                        <span class="product-revenue">₽15,600</span>
+                    </div>
+                    <div class="product-row">
+                        <img src="item4.jpg" alt="Товар 4">
+                        <div class="product-info">
+                            <p class="product-name">Товар 4</p>
+                            <p class="product-sales">143 продажи</p>
+                        </div>
+                        <span class="product-revenue">₽14,300</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-widget">
+                <h2>Распределение по категориям</h2>
+                <div class="chart-placeholder small">
+                    <p>Круговая диаграмма</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

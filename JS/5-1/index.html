@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подготовка товаров для UI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #27ae60;
+            min-height: 100vh;
+            padding: 40px 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .product {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .product-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .product-price {
+            font-size: 20px;
+            color: #27ae60;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .product-category {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .product-label {
+            background: #3498db;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Подготовка товаров для UI</h1>
+        <div class="products" id="products"></div>
+    </div>
+    <script>
+        const products = [
+            { title: 'Мышь', price: 1000, category: 'Периферия' },
+            { title: 'Монитор', price: 15000, category: 'Техника' }
+        ];
+
+        const preparedProducts = products.map(function(product) {
+            return {
+                title: product.title,
+                priceText: `Цена: ${product.price} ₽`,
+                categoryText: `Категория: ${product.category}`,
+                label: `${product.category} - ${product.title}`
+            };
+        });
+
+        const container = document.getElementById('products');
+        for (let i = 0; i < preparedProducts.length; i++) {
+            const p = preparedProducts[i];
+            container.innerHTML += `
+                <div class="product">
+                    <div class="product-title">${p.title}</div>
+                    <div class="product-price">${p.priceText}</div>
+                    <div class="product-category">${p.categoryText}</div>
+                    <div class="product-label">${p.label}</div>
+                </div>
+            `;
+        }
+
+        console.log('Исходный массив не изменился:', products);
+        console.log('Подготовленный массив:', preparedProducts);
+    </script>
+</body>
+</html>

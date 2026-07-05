@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ввод текста</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #9b59b6; padding: 40px 20px; margin: 0; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        input { width: 100%; padding: 15px; font-size: 16px; border: 2px solid #ecf0f1; border-radius: 8px; box-sizing: border-box; margin-bottom: 20px; }
+        input:focus { outline: none; border-color: #9b59b6; }
+        #output { padding: 20px; background: #ecf0f1; border-radius: 8px; color: #2c3e50; font-size: 18px; min-height: 60px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Отображение ввода</h1>
+        <input type="text" id="textInput" placeholder="Введите текст...">
+        <div id="output">Введите что-нибудь выше</div>
+    </div>
+    <script>
+        const input = document.querySelector('#textInput');
+        const output = document.querySelector('#output');
+
+        input.addEventListener('input', function() {
+            if (input.value.trim() === '') {
+                output.textContent = 'Введите что-нибудь выше';
+            } else {
+                output.textContent = input.value;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Смена цвета по клику</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #34495e; padding: 40px 20px; margin: 0; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); text-align: center; }
+        h1 { color: #2c3e50; margin-bottom: 30px; }
+        .box { width: 200px; height: 200px; margin: 0 auto 20px; border-radius: 12px; cursor: pointer; transition: background 0.3s ease; }
+        .box.red { background: #e74c3c; }
+        .box.green { background: #2ecc71; }
+        .box.blue { background: #3498db; }
+        p { color: #7f8c8d; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Смена цвета</h1>
+        <div class="box red" id="colorBox"></div>
+        <p>Кликните на квадрат для смены цвета</p>
+    </div>
+    <script>
+        const box = document.querySelector('#colorBox');
+        const colors = ['red', 'green', 'blue'];
+        let currentIndex = 0;
+
+        box.addEventListener('click', function() {
+            box.classList.remove(colors[currentIndex]);
+            currentIndex = (currentIndex + 1) % colors.length;
+            box.classList.add(colors[currentIndex]);
+        });
+    </script>
+</body>
+</html>

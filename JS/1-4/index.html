@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма регистрации</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #3498db;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #3498db;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .result.empty {
+            color: #999;
+            font-style: italic;
+        }
+
+        .result.success {
+            color: #27ae60;
+        }
+
+        .result.error {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Регистрация</h1>
+
+        <div class="input-group">
+            <label for="nameInput">Имя:</label>
+            <input type="text" id="nameInput" placeholder="Введите ваше имя">
+        </div>
+
+        <div class="input-group">
+            <label for="emailInput">Email:</label>
+            <input type="text" id="emailInput" placeholder="Введите ваш email">
+        </div>
+
+        <div class="input-group">
+            <label for="passwordInput">Пароль:</label>
+            <input type="password" id="passwordInput" placeholder="Введите пароль">
+        </div>
+
+        <button onclick="checkForm()">Зарегистрироваться</button>
+
+        <div class="result empty" id="resultBlock">
+            Результат появится здесь
+        </div>
+    </div>
+
+    <script>
+        function checkForm() {
+            // Считываем значения из полей
+            const nameInput = document.getElementById('nameInput');
+            const emailInput = document.getElementById('emailInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const resultBlock = document.getElementById('resultBlock');
+
+            // Сохраняем значения в переменные
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            // Проверяем, что имя заполнено
+            if (name === '') {
+                resultBlock.textContent = 'Ошибка: поле "Имя" не заполнено';
+                resultBlock.className = 'result error';
+                return;
+            }
+
+            // Проверяем, что email заполнен
+            if (email === '') {
+                resultBlock.textContent = 'Ошибка: поле "Email" не заполнено';
+                resultBlock.className = 'result error';
+                return;
+            }
+
+            // Проверяем, что пароль заполнен
+            if (password === '') {
+                resultBlock.textContent = 'Ошибка: поле "Пароль" не заполнено';
+                resultBlock.className = 'result error';
+                return;
+            }
+
+            // Если все поля заполнены
+            resultBlock.textContent = 'Успешно! Все поля заполнены корректно';
+            resultBlock.className = 'result success';
+        }
+    </script>
+</body>
+</html>
