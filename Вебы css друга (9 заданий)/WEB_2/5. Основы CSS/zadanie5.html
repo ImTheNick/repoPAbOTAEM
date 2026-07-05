@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Бойцовский клуб</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="container">
+
+<header class="header">
+    <h1>Бойцовский клуб</h1>
+</header>
+
+<nav class="menu">
+    <a href="#registration">Вступление</a>
+    <a href="#filter">Тренировки</a>
+    <a href="#feedback">Связь</a>
+    <a href="#survey">Анкета</a>
+</nav>
+
+<!-- ================= REGISTRATION ================= -->
+<section id="registration" class="block section">
+    <h2>Вступление</h2>
+
+    <form class="form">
+
+        <label>Имя</label>
+        <input type="text" required>
+
+        <label>Фамилия</label>
+        <input type="text" required>
+
+        <label>Email</label>
+        <input type="email" required>
+
+        <label>Телефон</label>
+        <input type="tel" required>
+
+        <label>Пароль</label>
+        <input type="password" required>
+
+        <label>Дата рождения</label>
+        <input type="date" required>
+
+        <fieldset>
+            <legend>Пол</legend>
+            <label><input type="radio" name="g" required> М</label>
+            <label><input type="radio" name="g"> Ж</label>
+        </fieldset>
+
+        <label>
+            <input type="checkbox" required>
+            Согласен с правилами
+        </label>
+
+        <div class="buttons">
+            <button class="button" type="submit">Отправить</button>
+            <button class="button" type="reset">Очистить</button>
+        </div>
+
+    </form>
+</section>
+
+<!-- ================= FILTER ================= -->
+<section id="filter" class="block section">
+    <h2>Тренировки</h2>
+
+    <form class="form">
+
+        <input type="search" placeholder="Поиск">
+
+        <select>
+            <option>Новички</option>
+            <option>Спарринг</option>
+        </select>
+
+        <select>
+            <option>По популярности</option>
+            <option>По сложности</option>
+        </select>
+
+        <fieldset>
+            <legend>Уровень</legend>
+            <label><input type="checkbox"> Лёгкий</label>
+            <label><input type="checkbox"> Средний</label>
+        </fieldset>
+
+        <div class="buttons">
+            <button class="button" type="submit">Применить</button>
+            <button class="button" type="reset">Сбросить</button>
+        </div>
+
+    </form>
+</section>
+
+<!-- ================= FEEDBACK ================= -->
+<section id="feedback" class="block section">
+    <h2>Связь</h2>
+
+    <form class="form">
+
+        <input type="text" placeholder="Имя">
+        <input type="email" placeholder="Email">
+        <input type="text" placeholder="Тема">
+
+        <textarea rows="5" placeholder="Сообщение"></textarea>
+
+        <div class="buttons">
+            <button class="button" type="submit">Отправить</button>
+        </div>
+
+    </form>
+</section>
+
+<!-- ================= SURVEY ================= -->
+<section id="survey" class="block section">
+    <h2>Анкета</h2>
+
+    <form class="form">
+
+        <input type="text" placeholder="Имя">
+        <input type="text" placeholder="Фамилия">
+        <input type="date">
+
+        <input type="text" placeholder="Город">
+        <input type="email" placeholder="Email">
+        <input type="tel" placeholder="Телефон">
+
+        <select>
+            <option>Новичок</option>
+            <option>Опытный</option>
+        </select>
+
+        <textarea placeholder="О себе"></textarea>
+
+        <label>
+            <input type="checkbox" required>
+            Согласие
+        </label>
+
+        <div class="buttons">
+            <button class="button" type="submit">Отправить</button>
+        </div>
+
+    </form>
+</section>
+
+</main>
+
+</body>
+</html>

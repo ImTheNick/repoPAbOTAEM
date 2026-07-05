@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS: размеры и поток</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1 class="title">Демонстрация CSS: размеры, display, overflow, box-sizing</h1>
+
+<!-- карточки -->
+<section class="section">
+    <h2>8 карточек</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Боец 1</h3>
+            <img src="tayler.webp" alt="img">
+            <p>Очень длинный текст про бойца клуба. Он тренируется каждый день, соблюдает дисциплину и развивается физически и ментально.</p>
+            <button>Подробнее</button>
+        </div>
+
+        <div class="card">
+            <h3>Боец 2</h3>
+            <img src="rasskazchik.webp" alt="img">
+            <p>Длинное описание бойца, который пришёл в клуб случайно, но стал одним из самых сильных участников.</p>
+            <button>Подробнее</button>
+        </div>
+
+        <div class="card">
+            <h3>Боец 3</h3>
+            <img src="Ricardo.webp" alt="img">
+            <p>Текст о бойце с нестандартным стилем боя и высоким уровнем выносливости.</p>
+            <button>Подробнее</button>
+        </div>
+
+        <div class="card">
+            <h3>Боец 4</h3>
+            <img src="kotik.jpg" alt="img">
+            <p>История участника клуба с большим опытом уличных тренировок и спаррингов.</p>
+            <button>Подробнее</button>
+        </div>
+
+        <div class="card">
+            <h3>Боец 5</h3>
+            <img src="scorpion.jpg" alt="img">
+            <p>Очень длинный текст, который специально нужен, чтобы проверить одинаковую высоту карточек.</p>
+            <button>Подробнее</button>
+        </div>
+
+        <div class="card">
+            <h3>Боец 6</h3>
+            <img src="sub_zirych.jpg" alt="img">
+            <p>Описание бойца с акцентом на силу удара и технику защиты.</p>
+            <button>Подробнее</button>
+        </div>
+
+        <div class="card">
+            <h3>Боец 7</h3>
+            <img src="suiii.jpg" alt="img">
+            <p>Участник, который специализируется на скорости и реакции.</p>
+            <button>Подробнее</button>
+        </div>
+
+        <div class="card">
+            <h3>Боец 8</h3>
+            <img src="djin.jpg" alt="img">
+            <p>Финальный боец с уникальной историей и нестандартным стилем боя.</p>
+            <button>Подробнее</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- display -->
+<section class="section">
+    <h2>Display</h2>
+
+    <div class="box block">block</div>
+    <span class="box inline">inline</span>
+    <span class="box inline-block">inline-block</span>
+    <div class="box none">none (не видно)</div>
+
+</section>
+
+<!-- оверфлоу -->
+<section class="section">
+    <h2>Overflow</h2>
+
+    <div class="overflow visible">
+        visible: очень длинный текст который выходит за границы блока и не обрезается вообще никак, он просто растёт вниз и наружу
+    </div>
+
+    <div class="overflow hidden">
+        hidden: очень длинный текст который обрезается внутри блока и всё лишнее скрывается
+    </div>
+
+    <div class="overflow scroll">
+        scroll: очень длинный текст который всегда имеет полосы прокрутки независимо от размера
+    </div>
+
+    <div class="overflow auto">
+        auto: очень длинный текст который добавляет прокрутку только если нужно
+    </div>
+
+</section>
+
+<!-- box sizing -->
+<section class="section">
+    <h2>Box-sizing</h2>
+
+    <div class="box-demo content-box">
+        content-box
+    </div>
+
+    <div class="box-demo border-box">
+        border-box
+    </div>
+
+</section>
+
+</body>
+</html>

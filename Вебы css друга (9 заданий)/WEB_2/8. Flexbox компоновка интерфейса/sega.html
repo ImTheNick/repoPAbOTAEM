@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Studio | Панель управления</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- шапочка -->
+
+    <header class="header">
+
+        <div class="logo">
+            <img src="sega.jpg" alt="Логотип">
+            <span>ARCADE</span>
+        </div>
+
+        <div class="logo">
+            <img src="team.png" alt="logo">
+        </div>
+
+        <nav class="nav">
+            <a href="#dashboard">Главная</a>
+            <a href="#products">Игры</a>
+            <a href="#profile">Кабинет</a>
+            <a href="#interface">Интерфейс</a>
+        </nav>
+
+        <div class="header-search">
+            <input type="text" placeholder="Поиск...">
+        </div>
+
+        <button class="btn">Войти</button>
+
+    </header>
+
+
+
+    <!-- панель управления -->
+
+    <section id="dashboard" class="panel">
+
+        <h1>Панель управления</h1>
+
+        <div class="panel-right">
+
+            <input type="text" placeholder="Поиск игры">
+
+            <button>Добавить</button>
+
+            <button>Изменить</button>
+
+            <button class="delete">Удалить</button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- карточка -->
+
+    <section id="products" class="section">
+
+        <h2>Карточка товара</h2>
+
+        <div class="product-card">
+
+            <div class="product-top">
+
+                <img src="Sonic_Rivals_2.png" alt="Sonic">
+
+                <div class="product-info">
+
+                    <h3>Sonic Rivals 2</h3>
+
+                    <p>
+                        Любимая и хорошо забытая игра про известного синего ежа для платформы PSP
+                    </p>
+
+                    <div class="rating">
+                        ⭐⭐⭐⭐⭐
+                        <span>4.9</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="product-bottom">
+
+                <div class="price">
+
+                    <span class="cost">3 999 ₽</span>
+
+                </div>
+
+                <div class="actions">
+
+                    <button>Подробнее</button>
+
+                    <button class="buy">Купить</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- лк -->
+
+    <section id="profile" class="dashboard">
+
+        <aside class="sidebar">
+
+            <h3>Меню</h3>
+
+            <a href="#">Главная</a>
+            <a href="#">Игры</a>
+            <a href="#">Заказы</a>
+            <a href="#">Избранное</a>
+            <a href="#">Настройки</a>
+
+        </aside>
+
+        <main class="content">
+
+            <div class="content-header">
+
+                <h2>Личный кабинет</h2>
+
+                <button class="btn">
+                    Обновить
+                </button>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-box">
+
+                    <h3>26</h3>
+
+                    <p>Покупок</p>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>12</h3>
+
+                    <p>Достижений</p>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>5</h3>
+
+                    <p>Предзаказов</p>
+
+                </div>
+
+            </div>
+
+            <div class="tasks">
+
+                <h3>Последние действия</h3>
+
+                <ul>
+
+                    <li>Куплена игра Sonic Rivals 2</li>
+
+                    <li>Добавлена игра Persona 3 Reload</li>
+
+                    <li>Получено новое достижение</li>
+
+                    <li>Оформлен предзаказ новой игры</li>
+
+                </ul>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+
+    <!-- строки интерфейса -->
+
+    <section id="interface" class="section">
+
+        <h2>Интерфейсные строки</h2>
+
+        <div class="row">
+
+            <div>
+                <strong>Товар</strong><br>
+                Sonic Rivals 2
+            </div>
+
+            <button>Удалить</button>
+
+        </div>
+
+        <div class="row">
+
+            <div>
+                <strong>Пользователь</strong><br>
+                Бровко Максим
+            </div>
+
+            <button>Профиль</button>
+
+        </div>
+
+        <div class="row">
+
+            <div>
+                <strong>Уведомление</strong><br>
+                Вышло новое обновление игр.
+            </div>
+
+            <span>Сегодня</span>
+
+        </div>
+
+        <div class="row">
+
+            <div>
+                <strong>Заказ №1045</strong><br>
+                Оплачен успешно
+            </div>
+
+            <button>Открыть</button>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
